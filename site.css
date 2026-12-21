@@ -59,7 +59,7 @@ h2{font-size:clamp(27px,3vw,44px);margin:26px 0}
 .lessons button[aria-pressed=true]:after{content:"−"}
 .lessons button[aria-pressed=false]+p{display:none}
 .lessons p,.details p{font:15px/2 "Yu Gothic","Hiragino Sans",sans-serif;letter-spacing:.045em;color:#c1d1ce;margin:0 0 24px}
-#listen{margin-top:24px;color:var(--gold);border-bottom:1px solid;padding:7px}
+#listen{color:var(--gold);border-bottom:1px solid;padding:7px}
 #gallery{text-align:center;background:radial-gradient(ellipse at center,#144348,transparent 68%)}
 #gallery .label,.thumbs,.collection{justify-content:center}
 .collection{gap:7vw;margin:42px 0 25px}
@@ -94,9 +94,8 @@ h2{text-align:center;letter-spacing:.04em}.collection{gap:5vw}.collection button
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 .actions,.bar{display:flex;align-items:center;gap:28px}
-.actions{margin-top:32px}
+.actions{margin-top:32px;flex-wrap:wrap;row-gap:14px}
 .actions .cta{margin:0;gap:14px}
-.actions a{font-size:14px;white-space:nowrap}
 body:has(dialog[open]){overflow:hidden}
 dialog{background:#061b1e;color:#fff7df;border:1px solid var(--line);padding:0;max-width:96vw;max-height:96vh;max-height:96dvh}
 dialog::backdrop{background:#010b0ee8}
@@ -104,5 +103,5 @@ dialog::backdrop{background:#010b0ee8}
 .bar button{min-height:46px}
 dialog video{display:block;width:min(90vw,44vh,480px);width:min(90vw,44dvh,480px);aspect-ratio:15/29;background:black}
 dialog a{padding:10px}
-@media(max-width:950px){.actions .cta{width:174px}.actions{gap:20px}.status{width:174px}}
-@media(max-width:740px){.actions{justify-content:center;margin-top:24px}.status{width:auto}.actions .cta{width:158px}}
+@media(max-width:950px){.actions .cta{width:174px}.actions{gap:20px}}
+@media(max-width:740px){.actions{justify-content:center;margin-top:24px}.status{width:auto}.actions .cta{width:158px}#listen{font-size:14px}}
