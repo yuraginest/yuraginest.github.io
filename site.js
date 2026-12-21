@@ -43,24 +43,11 @@ $('.collection button:last-child').onclick=()=>show(selected+1);
 let x;
 $('figure').ontouchstart=e=>x=e.touches[0].clientX;
 $('figure').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>42)show(selected-Math.sign(dx))};
-const listen=$('#listen'),chain=new Audio();
-function reset(){listen.textContent='▷　連鎖の音を聴く';listen.disabled=false}
-chain.onended=reset;
-listen.onclick=async()=>{
- listen.disabled=true;
- if(!chain.src)chain.src='assets/chain.mp3';
- try{await chain.play();listen.textContent='♫　連鎖の音を再生中'}
- catch{reset();listen.textContent='▷　もう一度試す'}
-};
-
 const popup=$('dialog'),clip=$('video');
 let wasPlaying=false;
 $('#watch').onclick=()=>{
  wasPlaying=!music.paused;
  music.pause();
- chain.pause();
- chain.currentTime=0;
- reset();
  popup.showModal();
  clip.currentTime=0;
  clip.play().catch(()=>{if(clip.error)$('dialog a').hidden=false});
