@@ -1,0 +1,94 @@
+@font-face{font-family:Ship;src:url(assets/mincho.woff2);font-display:swap}
+@font-face{font-family:Cin;src:url(assets/cinzel.woff2);font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#04171b;color:#fff7df;--gold:#efcd89;--line:#e7cb893b;--latin:Cin,Georgia,serif}
+body{margin:0;font:16px/2 Ship,"Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.08em}
+a,button{color:inherit;text-decoration:none;transition:.25s}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;background:none;padding:0;border:0}
+button:hover,a:hover{color:var(--gold)}
+header,footer,nav,.logo,#music,.wave,.cta,.footline,.label,.collection,.thumbs{display:flex;align-items:center}
+header,footer{padding:0 6%;gap:4vw;position:relative;z-index:2;border-bottom:1px solid var(--line);height:88px;background:#03171ab3}
+.logo,footer strong{font:20px var(--latin);letter-spacing:.16em;color:var(--gold);gap:14px;margin-right:auto;white-space:nowrap}
+.logo svg{width:40px}
+nav{gap:3.2vw;font-size:14px}
+#music{font:12px var(--latin);letter-spacing:.11em;gap:6px;color:var(--gold);border:1px solid #efcd8970;border-radius:40px;padding:12px 19px}
+.wave{gap:3px;margin-right:5px;height:16px}
+.wave b{width:1px;height:6px;background:currentColor}
+.wave b:nth-child(even){height:12px;animation-delay:-.4s}
+.wave b:nth-child(3){height:17px;animation-delay:-.2s}
+[aria-pressed=true] .wave b{animation-name:eq;animation-duration:.6s;animation-direction:alternate;animation-iteration-count:infinite}
+@keyframes eq{to{transform:scaleY(.3)}}
+.hero{isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-columns:43% 57%;align-items:center;min-height:calc(100svh - 88px);padding:50px max(6%,(100% - 1430px)/2) 90px;background:radial-gradient(ellipse at 70% 54%,#18787c55,transparent 56%),linear-gradient(110deg,#02131644,#06212788 60%,#00161a88)}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-2}
+.hero:before{background:url(assets/desk.webp) center 23%/cover;opacity:.59}
+.hero:after{z-index:-1;background:linear-gradient(0deg,#04171b,transparent 23%,transparent 84%,#04171b99),radial-gradient(ellipse at 12% 56%,#021619b0,transparent 55%)}
+.intro{grid-area:1/1;margin-left:12%;z-index:1}
+.label{gap:18px;color:var(--gold);font:14px var(--latin);letter-spacing:.32em}
+.label:before,.label:after{content:"";width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.label:after{transform:rotate(180deg)}
+h1,h2{font-weight:400;line-height:1.45;margin:.36em 0}
+h1{font-size:clamp(56px,5.55vw,92px);letter-spacing:.095em;white-space:nowrap;line-height:1.32;text-shadow:0 3px 20px #0006}
+em{color:#f6d08b;font-style:normal}
+p{color:#e4e4d8;margin:1em 0}
+.intro p{font-size:clamp(15px,1.24vw,20px);letter-spacing:.12em;line-height:2.1}
+.cta{margin-top:32px;width:222px;justify-content:center;gap:23px;background:linear-gradient(120deg,#f9e7bc,#dbb46e);color:#13292b;border-radius:2px;outline:1px solid #eacd8ca8;outline-offset:4px;height:54px;letter-spacing:.15em}
+.cta:hover{color:#031619;filter:brightness(1.15);transform:translateY(-2px)}
+.status{font-size:13px;color:#d7cdaf;width:222px;text-align:center;margin-top:17px}
+.orbit{grid-area:1/2;position:relative;justify-self:center;width:min(100%,75svh,780px);aspect-ratio:1;border:1px solid #ddba734d;border-radius:50%;background:radial-gradient(circle,#e8be6838 60%,transparent 70%);box-shadow:0 0 110px #29bfb818}
+.dial,.dial:before,.dial:after,.art{position:absolute;border-radius:50%;inset:3%;border:1px solid #ffd98991}
+.dial:before,.dial:after{content:"";inset:2%}
+.dial:after{inset:-1.65%;background:repeating-conic-gradient(#ffdc8a88 0 .18deg,transparent .18deg 3deg);mask:radial-gradient(closest-side,transparent 97%,black 97%);border:0}
+.art{inset:7%;overflow:hidden;border:2px solid #f4cf87;box-shadow:0 0 25px #ffce7044}
+.art img{width:100%;height:100%;object-fit:cover;transform:scale(1.036)}
+.orbit i{position:absolute;top:50%;left:3%;width:5.2%;aspect-ratio:1.2;background:#fff6ca;clip-path:polygon(50% 0,57% 41%,100% 50%,57% 59%,50% 100%,43% 59%,0 50%,43% 41%);transform:translate(-50%,-50%);animation:pulse 4s ease-in-out infinite}
+.orbit i:nth-last-child(2){left:88%;top:22.4%;animation-delay:-2s}
+.orbit i:last-child{left:68%;top:93.4%;animation-delay:-1s}
+@keyframes pulse{50%{opacity:.45;transform:translate(-50%,-50%) scale(.58)}}
+.footline{position:absolute;bottom:28px;left:6%;right:6%;justify-content:space-between;color:#c9b78e;font:11px var(--latin);letter-spacing:.18em}
+.footline a{position:absolute;left:50%;transform:translateX(-50%)}
+.part{border-top:1px solid var(--line);padding:105px 7%}
+#play,.details{display:flex;justify-content:center;align-items:center;gap:10vw}
+#play{background:radial-gradient(circle at 29% 48%,#16504e,#061b1e 46%)}
+.phone{width:min(29vw,300px);padding:7px;background:#111;border:2px solid #af9a72;border-radius:15%/7%;box-shadow:0 30px 60px #0008}
+.phone img{display:block;width:100%;aspect-ratio:1320/2868;border-radius:13%/6%}
+#play>div:last-child{width:min(44vw,490px)}
+h2{font-size:clamp(27px,3vw,44px);margin:26px 0}
+.lessons button{display:block;text-align:left;width:100%;padding:13px 0;border-top:1px solid var(--line);font-size:19px}
+.lessons small{margin-right:22px;color:var(--gold);font:15px var(--latin)}
+.lessons button:after{content:"＋";float:right;color:var(--gold)}
+.lessons button[aria-pressed=true]:after{content:"−"}
+.lessons button[aria-pressed=false]+p{display:none}
+.lessons p,.details p{font:15px/2 "Yu Gothic","Hiragino Sans",sans-serif;letter-spacing:.045em;color:#c1d1ce;margin:0 0 24px}
+#listen{margin-top:24px;color:var(--gold);border-bottom:1px solid;padding:7px}
+#gallery{text-align:center;background:radial-gradient(ellipse at center,#144348,transparent 68%)}
+#gallery .label,.thumbs,.collection{justify-content:center}
+.collection{gap:7vw;margin:42px 0 25px}
+figure{margin:0;width:min(55vw,400px)}
+figure img,.thumbs img{display:block;width:100%;border-radius:50%;border:2px solid var(--gold);aspect-ratio:1}
+figure img{outline:1px solid #bca771;outline-offset:8px;box-shadow:0 0 70px #efcd8925}
+figcaption{margin-top:24px;color:var(--gold)}
+.collection button,.thumbs button{width:54px;height:54px;border:1px solid #e1c78188;border-radius:50%;font-size:22px}
+.thumbs{gap:12px}
+.thumbs button{opacity:.6}
+.thumbs button[aria-pressed=true],.thumbs button:hover{opacity:1;outline:1px solid var(--gold);outline-offset:3px}
+.details{gap:48px}
+.details div{max-width:610px}
+.details img{border-radius:24%}
+footer{height:auto;padding-block:40px;border-top:1px solid var(--line)}
+footer small{color:#a8bcb9;font-size:11px}
+article{max-width:800px;margin:80px auto 110px;padding:0 28px}
+article h1{font-size:clamp(21px,4vw,38px);white-space:normal}
+article h2{font-size:22px;border-top:1px solid var(--line);padding-top:30px;margin-top:40px;color:var(--gold)}
+article p{font:16px/2 "Yu Gothic","Hiragino Sans",sans-serif;letter-spacing:.03em;overflow-wrap:anywhere}
+article a{text-decoration:underline;color:var(--gold)}
+@media(max-width:950px){.intro{margin:0}.hero{min-height:660px}h1{font-size:5.9vw}footer{flex-direction:column}footer strong{margin:0}}
+@media(max-width:740px){
+header{height:65px;gap:16px;padding:0 5%}.logo{font-size:14px;gap:8px;letter-spacing:.11em}.logo svg{width:29px}header nav a:not(:last-child){display:none}nav{font-size:12px}#music{font-size:10px;padding:8px;gap:3px}.wave{gap:2px;margin-right:2px}
+.hero{display:flex;flex-direction:column;gap:27px;padding:28px 0 35px;min-height:calc(100svh - 65px);justify-content:center}
+.orbit{width:min(84vw,43svh,430px)}.intro{text-align:center}.label{font-size:11px;justify-content:center;gap:13px}
+h1 br{display:none}h1{font-size:min(9vw,48px);letter-spacing:.04em;margin:16px 0}.intro p{font-size:14px;line-height:1.85;margin:0;letter-spacing:.06em}
+.cta{margin:24px auto 0;font-size:14px;width:192px;height:44px}.status{margin:14px auto 0;font-size:12px}.footline{display:none}
+.part{padding:62px 6%}#play,.details{flex-direction:column;gap:32px}#play>div:last-child{width:100%}.phone{width:min(55vw,260px)}
+h2{text-align:center;letter-spacing:.04em}.collection{gap:5vw}.collection button{width:42px;height:42px}.thumbs{gap:2.2vw}.thumbs button{width:11.5vw;height:11.5vw;max-width:54px;max-height:54px}.details img{width:85px;height:85px}footer nav{flex-wrap:wrap;justify-content:center}article h2{text-align:left}.details p,#gallery p{font-size:14px}article{margin:48px auto}}
+@media(max-width:360px){header{gap:9px}.logo{font-size:12px}.wave{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
