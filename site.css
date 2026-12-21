@@ -92,3 +92,17 @@ h1 br{display:none}h1{font-size:min(9vw,48px);letter-spacing:.04em;margin:16px 0
 h2{text-align:center;letter-spacing:.04em}.collection{gap:5vw}.collection button{width:42px;height:42px}.thumbs{gap:2.2vw}.thumbs button{width:11.5vw;height:11.5vw;max-width:54px;max-height:54px}.details img{width:85px;height:85px}footer nav{flex-wrap:wrap;justify-content:center}article h2{text-align:left}.details p,#gallery p{font-size:14px}article{margin:48px auto}}
 @media(max-width:360px){header{gap:9px}.logo{font-size:12px}.wave{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.actions,.bar{display:flex;align-items:center;gap:28px}
+.actions{margin-top:32px}
+.actions .cta{margin:0;gap:14px}
+.actions a{font-size:14px;white-space:nowrap}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:#061b1e;color:#fff7df;border:1px solid var(--line);padding:0;max-width:96vw;max-height:96vh;max-height:96dvh}
+dialog::backdrop{background:#010b0ee8}
+.bar{justify-content:space-between;font-size:13px;padding:0 14px;color:var(--gold)}
+.bar button{min-height:46px}
+dialog video{display:block;width:min(90vw,44vh,480px);width:min(90vw,44dvh,480px);aspect-ratio:15/29;background:black}
+dialog a{padding:10px}
+@media(max-width:950px){.actions .cta{width:174px}.actions{gap:20px}.status{width:174px}}
+@media(max-width:740px){.actions{justify-content:center;margin-top:24px}.status{width:auto}.actions .cta{width:158px}}

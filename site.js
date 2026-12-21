@@ -52,3 +52,23 @@ listen.onclick=async()=>{
  try{await chain.play();listen.textContent='♫　連鎖の音を再生中'}
  catch{reset();listen.textContent='▷　もう一度試す'}
 };
+
+const popup=$('dialog'),clip=$('video');
+let wasPlaying=false;
+$('#watch').onclick=()=>{
+ wasPlaying=!music.paused;
+ music.pause();
+ chain.pause();
+ chain.currentTime=0;
+ reset();
+ popup.showModal();
+ clip.currentTime=0;
+ clip.play().catch(()=>{if(clip.error)$('dialog a').hidden=false});
+};
+$('.bar button').onclick=()=>popup.close();
+popup.onclick=e=>{if(e.target===popup)popup.close()};
+popup.onclose=()=>{
+ clip.pause();
+ if(wasPlaying&&!document.hidden)music.play().catch(()=>{});
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clip.pause()});
